@@ -4,7 +4,7 @@ import { mountAreaView } from "./area.js";
 import { loadFireIndex, sizeText } from "./fires.js";
 
 const FIRE_LIST_MAX = 1000;
-const TITLE = "WX Fire Weather";
+const TITLE = "FiReview";
 
 const $error = document.getElementById("conn-error");
 const $fvList = document.getElementById("fv-list");
