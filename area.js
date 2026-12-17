@@ -990,11 +990,11 @@ export function mountAreaView(host, opts) {
       return c;
     };
     h1.appendChild(th("", "m"));
-    h1.appendChild(th(`Growth days ${CLASSES.find((c) => c.key === cls).label}`, "grp", 7));
+    h1.appendChild(th(`Growth days ${CLASSES.find((c) => c.key === cls).label}`, "grp", 6));
     h1.appendChild(th(`Normal for these dates (±${WINDOW_DAYS} days, all years)`, "grp", 4));
     table.appendChild(h1);
     const h2 = el("tr");
-    for (const [t, cn] of [["Variable", "m"], ["Days", "grp"], ["Min", null], ["P90", null], ["P95", null], ["P98", null], ["Max", null], ["Beyond normal P90", null],
+    for (const [t, cn] of [["Variable", "m"], ["Days", "grp"], ["Min", null], ["P90", null], ["P95", null], ["P98", null], ["Max", null],
       ["Days", "grp"], ["P90", null], ["P95", null], ["P98", null]]) h2.appendChild(th(t, cn));
     table.appendChild(h2);
     for (const v of VARS) {
@@ -1015,15 +1015,6 @@ export function mountAreaView(host, opts) {
       cell(fmtVal(s.min));
       s.ps.forEach((x, k) => cell(fmtVal(x), "ar-hi", tails[k]));
       cell(fmtVal(s.max));
-      const edge = b ? b.ps[0] : NaN;
-      let beyond = NaN;
-      if (s.n && Number.isFinite(edge)) {
-        let k = 0;
-        for (const x of s.sorted) if (v.low ? x < edge : x > edge) k += 1;
-        beyond = (100 * k) / s.n;
-      }
-      cell(Number.isFinite(beyond) ? `${Math.round(beyond)}%` : "–", null,
-        v.low ? "Share of growth days below the normal 10th percentile (10% expected)" : "Share of growth days above the normal 90th percentile (10% expected)");
       cell(fmtInt(b ? b.n : NaN), "grp");
       (b ? b.ps : [NaN, NaN, NaN]).forEach((x, k) => cell(fmtVal(x), null, tails[k]));
       table.appendChild(tr);
@@ -1236,8 +1227,6 @@ export function mountAreaView(host, opts) {
     holdWait.appendChild(el("div", "wx-plot-spin"));
     tableHost.appendChild(holdWait);
     res.appendChild(tableHost);
-    res.appendChild(el("div", "wx-ol-note",
-      "Beyond normal P90: share of growth days past the normal P90 (P10 for low tail). 10% is expected by chance."));
     res.appendChild(el("div", "fv-sub", "Tail percentiles"));
     const boxHost = el("div", "ar-boxes");
     res.appendChild(boxHost);
